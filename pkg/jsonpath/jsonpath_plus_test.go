@@ -1576,10 +1576,10 @@ version: 1.25
 count: 10
 enabled: true
 dependencies:
-  "@workiva/frugal": "^1.0.0"
+  "@example/frugal": "^1.0.0"
   react: "^18.2.0"
   "@types/node": "20.1.0"
-aliases: ["@workiva/x", "lodash", "workiva", "back\\slash"]
+aliases: ["@example/x", "lodash", "example", "back\\slash"]
 jobs:
   build:
     steps:
@@ -1597,14 +1597,14 @@ jobs:
 		path     string
 		expected []string
 	}{
-		{`$.dependencies[?@property =~ /^@workiva/]`, []string{"^1.0.0"}},
-		{`$.aliases[?@ =~ /^@workiva/]`, []string{"@workiva/x"}},
-		// The customer's search(@, '^\\\d+[.]\\\d+') without the string-escaping layer.
+		{`$.dependencies[?@property =~ /^@example/]`, []string{"^1.0.0"}},
+		{`$.aliases[?@ =~ /^@example/]`, []string{"@example/x"}},
+		// search(@, '^\\\d+[.]\\\d+') without the string-escaping layer.
 		{`$.dependencies[?@ =~ /^\d+[.]\d+/]`, []string{"20.1.0"}},
 		{`$.jobs.*.steps[?@.uses =~ /^actions\/checkout@/].name`, []string{"checkout"}},
 		{`$.jobs[?@.steps[?@.uses =~ /^someone\//]].steps[0].name`, []string{"checkout"}},
 		// Unanchored, like search().
-		{`$.aliases[?@ =~ /workiva/]`, []string{"@workiva/x", "workiva"}},
+		{`$.aliases[?@ =~ /example/]`, []string{"@example/x", "example"}},
 		{`$.aliases[?@ =~ /LODASH/]`, nil},
 		{`$.aliases[?@ =~ /LODASH/i]`, []string{"lodash"}},
 		// \\ is an escaped backslash, so the following slash closes the literal.
@@ -1636,6 +1636,6 @@ jobs:
 		}
 	}
 
-	_, err := NewPath(`$.aliases[?@ =~ /workiva/]`, config.WithStrictRFC9535())
+	_, err := NewPath(`$.aliases[?@ =~ /example/]`, config.WithStrictRFC9535())
 	assert.Error(t, err, "=~ must be rejected in strict RFC 9535 mode")
 }

@@ -28,7 +28,7 @@ func TestRequiredKeySubstrings(t *testing.T) {
 		`$..[?@.replicas.count > 1 && @['image-tag']]`:       "replicas,count,image-tag",
 		`$[?@property == 'name' && $.devEngines]`:            "name,devEngines",
 		`$[?@root.engines.node == '20']`:                     "engines,node",
-		`$.dependencies[?@property =~ /^@workiva\/(a|b)/]`:   "dependencies,@workiva/",
+		`$.dependencies[?@property =~ /^@example\/(a|b)/]`:   "dependencies,@example/",
 		`$..with[?search(@property, '^sdk_(channel|v.*)$')]`: "with,sdk_",
 		`$.jobs.*.steps[?match(@.uses, '^actions/.*')]`:      "jobs,steps,uses",
 		`$..[?@.uses =~ /checkout/]`:                         "uses",

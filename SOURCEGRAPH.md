@@ -23,8 +23,8 @@ This file lists every way `main` differs from upstream v0.8.2. Merging from upst
 - An invalid regex, another flag, an unterminated literal, or a non-regex right side such as `@ =~ 'x'` is a parse error.
 - `config.WithStrictRFC9535()` rejects it: the tokenizer only scans a regex literal after `=~` in JSONPath Plus mode.
 - Code: `token.REGEX` and `Tokenizer.scanRegex` (`pkg/jsonpath/token/token.go`); `parseComparisonExpr` and `regexOperandError` (`pkg/jsonpath/parser.go`); `comparisonExpr.regex` and the `regexMatch` operator (`pkg/jsonpath/filter.go`); the early return in `comparisonExpr.Matches` (`pkg/jsonpath/yaml_query.go`).
-- Examples, for `dependencies: {"@workiva/frugal": "^1.0.0", react: "18.2.0"}` and `jobs: {build: {steps: [{uses: actions/checkout@v4}, {run: make}]}}`:
-  - `$.dependencies[?@property =~ /^@workiva/]` returns `"^1.0.0"`.
+- Examples, for `dependencies: {"@example/frugal": "^1.0.0", react: "18.2.0"}` and `jobs: {build: {steps: [{uses: actions/checkout@v4}, {run: make}]}}`:
+  - `$.dependencies[?@property =~ /^@example/]` returns `"^1.0.0"`.
   - `$.dependencies[?@ =~ /^\d+[.]\d+/]` returns `"18.2.0"`.
   - `$.jobs.*.steps[?@.uses =~ /^actions\/checkout@/]` returns the first step.
   - `$.dependencies[?!(@ =~ /^\^/)]` returns `"18.2.0"`; combine with `&&` and `||` like any comparison.
